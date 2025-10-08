@@ -1,0 +1,130 @@
+import { useState } from "react";
+import { toast } from "react-toastify";
+
+function Ajs() {
+  const sheet_link =
+    "https://script.google.com/macros/s/AKfycbxiu2-CkVxcdVHIEb-87REgHuoiAHLOv_FVXySvyLoUbRivRCoD-38Adwne1-G4W7FL/exec";
+
+  const [date, setDate] = useState("");
+  const [productname, setProductname] = useState("");
+  const [qty, setQty] = useState("");
+  const [paymentmode, setPaymentmode] = useState("Cash");
+  const [purchaseprice, setPurchaseprice] = useState("");
+  const [sellingprice, setSellingprice] = useState("");
+
+  const ajsSaveHandler = async (e) => {
+    e.preventDefault();
+    const data = {
+      Date: date,
+      Product_Name: productname,
+      QTY: qty,
+      Unit_Purchase_Price: purchaseprice,
+      Unit_Selling_Price: sellingprice,
+      Payment_Mode: paymentmode,
+    };
+    console.log(data);
+    const response = await fetch(sheet_link, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data), // Or formData if not sending JSON
+    })
+      .then(() => {
+        toast("Data Saved Successfully");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
+  return (
+    <>
+      <div className="w-full h-screen flex flex-col item-center">
+        <h1 className="text-2xl text-white font-bold text-center text-shadow-xs text-shadow-amber-100 mt-6">
+          Ajs Wahla Sheet Updater
+        </h1>
+        <div className="w-full h-full flex flex-col mt-4 px-10 gap-4">
+          {/* Date */}
+          <div className="flex flex-col gap-1 w-full">
+            <label className="text-white">Date</label>
+            <input
+              type="date"
+              onChange={(e) => setDate(e.target.value)}
+              className="w-full bg-white/10 tracking-wider appearance-none className=bg-transparent text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
+            />
+          </div>
+          {/* Product Name */}
+          <div className="flex flex-col gap-1">
+            <label className="text-white">Product Name</label>
+            <input
+              type="text"
+              onChange={(e) => setProductname(e.target.value)}
+              className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
+            />
+          </div>
+
+          {/* Quantity */}
+          <div className="flex flex-col gap-1">
+            <label className="text-white">Quantity</label>
+            <input
+              type="text"
+              onChange={(e) => setQty(e.target.value)}
+              className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
+            />
+          </div>
+
+          {/* Unit Purchase Price */}
+          <div className="flex flex-col gap-1">
+            <label className="text-white">Unit Purchase Cost</label>
+            <input
+              required
+              type="text"
+              onChange={(e) => setPurchaseprice(e.target.value)}
+              className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
+            />
+          </div>
+
+          {/* Unit Selling Price */}
+          <div className="flex flex-col gap-1">
+            <label className="text-white">Unit Selling Price</label>
+            <input
+              required
+              type="text"
+              onChange={(e) => setSellingprice(e.target.value)}
+              className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
+            />
+          </div>
+
+          {/* Payment Mode */}
+          <div className="flex flex-col gap-1">
+            <label className="text-white">Payment Mode</label>
+            <select
+              onChange={(e) => setPaymentmode(e.target.value)}
+              className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0 appearance-none"
+            >
+              <option className="text-black" value="Cash">
+                Cash
+              </option>
+              <option className="text-black" value="Bank">
+                Bank
+              </option>
+            </select>
+          </div>
+          <div className="flex justify-center">
+            <button
+              className="px-10 py-3 rounded-md shadow-lg bg-[orange] 
+          text-white cursor-pointer"
+              onClick={ajsSaveHandler}
+            >
+              Save Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default Ajs;
