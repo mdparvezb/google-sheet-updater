@@ -7,13 +7,13 @@ const Home = () => {
       <div className="w-full h-full flex flex-col items-center justify-center gap-4">
         <Link
           to={"/row"}
-          className="w-60 text-center py-4 rounded-full font-bold tracking-wider text-black bg-slate-200"
+          className="w-60 text-center py-4 rounded-full font-bold tracking-wider text-[#0f172a] bg-[#38bdf8]"
         >
           Row Hygiene
         </Link>
         <Link
           to={"/furniture"}
-          className="w-60 text-center py-4 rounded-full font-bold tracking-wider text-black bg-slate-200"
+          className="w-60 text-center py-4 rounded-full font-bold tracking-wider text-black bg-[#0284c7]"
         >
           Rehome Furniture
         </Link>

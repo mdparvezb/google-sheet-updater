@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
 
-function Row() {
+function Row({ setLoading }) {
   const sheet_link =
-    "https://script.google.com/macros/s/AKfycbyMT81TwT6B1U4s6njKMg6XDOWbwqhuRO8lC04T7u8ZSQc6S_Bo6ngxlSIrGcjrbOh7/exec";
+    "https://script.google.com/macros/s/AKfycbwlOYWRPkgzLxXOs1DHH73eVSwdAMW_pirhqQp4dKrI-13EmkaKYZqkzeMyAYL7fj-V/exec";
 
   const [date, setDate] = useState("");
   const [productname, setProductname] = useState("");
@@ -14,15 +14,16 @@ function Row() {
 
   const rowSaveHandler = async (e) => {
     e.preventDefault();
+    setLoading(true);
     const data = {
+      Sheet_Name: "Row Hygiene",
       Date: date,
-      Product_Name: productname,
+      Product_Name: productname.trim(),
       QTY: qty,
       Unit_Purchase_Price: purchaseprice,
       Unit_Selling_Price: sellingprice,
       Payment_Mode: paymentmode,
     };
-    console.log(data);
     const response = await fetch(sheet_link, {
       method: "POST",
       mode: "no-cors",
@@ -32,7 +33,8 @@ function Row() {
       body: JSON.stringify(data), // Or formData if not sending JSON
     })
       .then(() => {
-       toast("Data Saved Successfully");
+        setLoading(false);
+        toast("Data Saved Successfully");
       })
       .catch((error) => {
         console.log(error);
@@ -41,9 +43,9 @@ function Row() {
 
   return (
     <>
-      <div className="w-full h-screen flex flex-col item-center">
+      <div className="w-full h-full flex flex-col item-center md:pb-10">
         <h1 className="text-2xl text-white font-bold text-center text-shadow-xs text-shadow-amber-100 mt-6">
-          Row Hygiene Sheet Updater
+          Row Hygiene Sheet
         </h1>
         <div className="w-full h-full flex flex-col mt-4 px-10 gap-4">
           {/* Date */}
@@ -69,9 +71,9 @@ function Row() {
           <div className="flex flex-col gap-1">
             <label className="text-white">Quantity</label>
             <input
-              type="text"
+              type="number"
               onChange={(e) => setQty(e.target.value)}
-              className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
+              className="appearance-none bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
             />
           </div>
 
@@ -80,9 +82,9 @@ function Row() {
             <label className="text-white">Unit Purchase Cost</label>
             <input
               required
-              type="text"
+              type="number"
               onChange={(e) => setPurchaseprice(e.target.value)}
-              className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
+              className="appearance-none bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
             />
           </div>
 
@@ -91,9 +93,9 @@ function Row() {
             <label className="text-white">Unit Selling Price</label>
             <input
               required
-              type="text"
+              type="number"
               onChange={(e) => setSellingprice(e.target.value)}
-              className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
+              className="appearance-none bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
             />
           </div>
 

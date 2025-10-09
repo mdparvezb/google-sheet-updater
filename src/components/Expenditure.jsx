@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
 
-function Expenditure() {
+function Expenditure({ setLoading }) {
   const sheet_link =
-    "https://script.google.com/macros/s/AKfycbxthVsMw-AlVcjepvuTpqOmIfIAiFpT1MciDdLOyMZHUGcM5vwYcH0G_8Bg6Q60RUG_/exec";
+    "https://script.google.com/macros/s/AKfycbwlOYWRPkgzLxXOs1DHH73eVSwdAMW_pirhqQp4dKrI-13EmkaKYZqkzeMyAYL7fj-V/exec";
 
   const [date, setDate] = useState("");
   const [expensecategory, setExpensecategory] = useState("");
@@ -13,10 +13,12 @@ function Expenditure() {
 
   const expenditureSaveHandler = async (e) => {
     e.preventDefault();
+    setLoading(true);
     const data = {
+      Sheet_Name: "Expenditure",
       Date: date,
-      Expense_Category: expensecategory,
-      Description: description,
+      Expense_Category: expensecategory.trim(),
+      Description: description.trim(),
       Amount: amount,
       Payment_Mode: paymentmode,
     };
@@ -29,6 +31,7 @@ function Expenditure() {
       body: JSON.stringify(data), // Or formData if not sending JSON
     })
       .then(() => {
+        setLoading(false);
         toast("Data Saved Successfully");
       })
       .catch((error) => {
@@ -38,9 +41,9 @@ function Expenditure() {
 
   return (
     <>
-      <div className="w-full h-screen flex flex-col item-center">
+      <div className="w-full h-full flex flex-col item-center md:pb-10">
         <h1 className="text-2xl text-white font-bold text-center text-shadow-xs text-shadow-amber-100 mt-6">
-          Expenditure Sheet Updater
+          Expenditure Sheet
         </h1>
         <div className="w-full h-full flex flex-col mt-4 px-10 gap-4">
           {/* Date */}
@@ -76,9 +79,9 @@ function Expenditure() {
           <div className="flex flex-col gap-1">
             <label className="text-white">Amount</label>
             <input
-              type="text"
+              type="number"
               onChange={(e) => setAmount(e.target.value)}
-              className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
+              className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0 appearance-none"
             />
           </div>
 
