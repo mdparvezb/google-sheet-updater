@@ -13,30 +13,39 @@ function Expenditure({ setLoading }) {
 
   const expenditureSaveHandler = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    const data = {
-      Sheet_Name: "Expenditure",
-      Date: date,
-      Expense_Category: expensecategory.trim(),
-      Description: description.trim(),
-      Amount: amount,
-      Payment_Mode: paymentmode,
-    };
-    const response = await fetch(sheet_link, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data), // Or formData if not sending JSON
-    })
-      .then(() => {
-        setLoading(false);
-        toast("Data Saved Successfully");
+    if (!date || !expensecategory || !description || !amount) {
+      window.alert("Please enter all the details");
+    } else {
+      setLoading(true);
+      const data = {
+        Sheet_Name: "Expenditure",
+        Date: date,
+        Expense_Category: expensecategory.trim(),
+        Description: description.trim(),
+        Amount: amount,
+        Payment_Mode: paymentmode,
+      };
+      const response = await fetch(sheet_link, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data), // Or formData if not sending JSON
       })
-      .catch((error) => {
-        console.log(error);
-      });
+        .then(() => {
+          setDate("");
+          setExpensecategory("");
+          setDescription("");
+          setAmount("");
+          setPaymentmode("Cash");
+          setLoading(false);
+          toast("Data Saved Successfully");
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    }
   };
 
   return (
@@ -102,8 +111,8 @@ function Expenditure({ setLoading }) {
           </div>
           <div className="flex justify-center">
             <button
-              className="px-10 py-3 rounded-md shadow-lg bg-[red] 
-          text-white cursor-pointer"
+              className="px-12 py-3 rounded-full shadow-lg bg-red-800 
+          text-white cursor-pointer hover:opacity-90"
               onClick={expenditureSaveHandler}
             >
               Save Data

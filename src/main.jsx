@@ -10,6 +10,7 @@ import Loader from "./components/Loader.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
+    <Loader />
       <ToastContainer
         position="top-center"
         autoClose={2000}
@@ -22,7 +23,6 @@ createRoot(document.getElementById("root")).render(
         pauseOnHover
         theme="light"
       />
-      <Navbar />
       <App />
     </BrowserRouter>
   </StrictMode>

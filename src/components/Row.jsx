@@ -14,31 +14,41 @@ function Row({ setLoading }) {
 
   const rowSaveHandler = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    const data = {
-      Sheet_Name: "Row Hygiene",
-      Date: date,
-      Product_Name: productname.trim(),
-      QTY: qty,
-      Unit_Purchase_Price: purchaseprice,
-      Unit_Selling_Price: sellingprice,
-      Payment_Mode: paymentmode,
-    };
-    const response = await fetch(sheet_link, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data), // Or formData if not sending JSON
-    })
-      .then(() => {
-        setLoading(false);
-        toast("Data Saved Successfully");
+    if (!date || !productname || !qty || !purchaseprice || !sellingprice) {
+      window.alert("Please enter all the details");
+    } else {
+      setLoading(true);
+      const data = {
+        Sheet_Name: "Row Hygiene",
+        Date: date,
+        Product_Name: productname.trim(),
+        QTY: qty,
+        Unit_Purchase_Price: purchaseprice,
+        Unit_Selling_Price: sellingprice,
+        Payment_Mode: paymentmode,
+      };
+      const response = await fetch(sheet_link, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data), // Or formData if not sending JSON
       })
-      .catch((error) => {
-        console.log(error);
-      });
+        .then(() => {
+          setDate("");
+          setProductname("");
+          setQty("");
+          setPaymentmode("Cash");
+          setPurchaseprice("");
+          setSellingprice("");
+          setLoading(false);
+          toast("Data Saved Successfully");
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    }
   };
 
   return (
@@ -116,8 +126,8 @@ function Row({ setLoading }) {
           </div>
           <div className="flex justify-center">
             <button
-              className="px-10 py-3 rounded-md shadow-lg bg-[green] 
-          text-white cursor-pointer"
+              className="px-12 py-3 rounded-full shadow-lg bg-[green] 
+          text-white cursor-pointer hover:opacity-90"
               onClick={rowSaveHandler}
             >
               Save Data
