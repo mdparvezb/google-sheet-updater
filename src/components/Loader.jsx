@@ -9,7 +9,7 @@ const Loader = ({ loading }) => {
   return (
     <>
       {loading && (
-        <div className="w-full h-screen overflow-hidden bg-white/90 flex justify-center items-center z-50 absolute top-0 left-0 pointer-events-auto">
+        <div className="w-full h-[100vh] bg-white/90 flex justify-center items-center z-50 absolute pointer-events-auto">
           <div className="loader"></div>
         </div>
       )}

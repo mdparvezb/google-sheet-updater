@@ -2,8 +2,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 
 function Row({ setLoading }) {
-  const sheet_link =
-    "https://script.google.com/macros/s/AKfycbwlOYWRPkgzLxXOs1DHH73eVSwdAMW_pirhqQp4dKrI-13EmkaKYZqkzeMyAYL7fj-V/exec";
+  const sheet_link = import.meta.env.VITE_SHEET_URL;
 
   const [date, setDate] = useState("");
   const [productname, setProductname] = useState("");
@@ -36,18 +35,18 @@ function Row({ setLoading }) {
         body: JSON.stringify(data), // Or formData if not sending JSON
       })
         .then(() => {
-          setDate("");
-          setProductname("");
-          setQty("");
-          setPaymentmode("Cash");
-          setPurchaseprice("");
-          setSellingprice("");
           setLoading(false);
           toast("Data Saved Successfully");
         })
         .catch((error) => {
           console.log(error);
         });
+      setDate("");
+      setProductname("");
+      setQty("");
+      setPaymentmode("Cash");
+      setPurchaseprice("");
+      setSellingprice("");
     }
   };
 
@@ -63,6 +62,7 @@ function Row({ setLoading }) {
             <label className="text-white">Date</label>
             <input
               type="date"
+              value={date}
               onChange={(e) => setDate(e.target.value)}
               className="w-full bg-white/10 tracking-wider appearance-none className=bg-transparent text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
             />
@@ -72,6 +72,7 @@ function Row({ setLoading }) {
             <label className="text-white">Product Name</label>
             <input
               type="text"
+              value={productname}
               onChange={(e) => setProductname(e.target.value)}
               className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
             />
@@ -82,6 +83,7 @@ function Row({ setLoading }) {
             <label className="text-white">Quantity</label>
             <input
               type="number"
+              value={qty}
               onChange={(e) => setQty(e.target.value)}
               className="appearance-none bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
             />
@@ -93,6 +95,7 @@ function Row({ setLoading }) {
             <input
               required
               type="number"
+              value={purchaseprice}
               onChange={(e) => setPurchaseprice(e.target.value)}
               className="appearance-none bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
             />
@@ -104,6 +107,7 @@ function Row({ setLoading }) {
             <input
               required
               type="number"
+              value={sellingprice}
               onChange={(e) => setSellingprice(e.target.value)}
               className="appearance-none bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0"
             />
@@ -113,6 +117,7 @@ function Row({ setLoading }) {
           <div className="flex flex-col gap-1">
             <label className="text-white">Payment Mode</label>
             <select
+              value={paymentmode}
               onChange={(e) => setPaymentmode(e.target.value)}
               className="bg-white/10 tracking-wider text-white border-amber-50 border-1 rounded-full px-6 py-2 focus:outline-0 appearance-none"
             >

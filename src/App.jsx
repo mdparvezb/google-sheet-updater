@@ -12,18 +12,32 @@ import Navbar from "./components/Navbar";
 function App() {
   const [loading, setLoading] = useState(false);
   return (
-    <>
-    <Loader loading={loading} setLoading={setLoading} />
-    <Navbar />
+    <div className="w-full">
+      <Loader loading={loading} setLoading={setLoading} />
+      <Navbar />
       <Routes>
-        <Route path="/" element={<Home loading={loading} setLoading={setLoading} />} />
-        <Route path="/row" element={<Row loading={loading} setLoading={setLoading} />} />
-        <Route path="/furniture" element={<Furniture loading={loading} setLoading={setLoading} />} />
-        <Route path="/ajs" element={<Ajs loading={loading} setLoading={setLoading} />} />
-        <Route path="/expenditure" element={<Expenditure loading={loading} setLoading={setLoading} />} />
+        <Route
+          path="/"
+          element={<Home loading={loading} setLoading={setLoading} />}
+        />
+        <Route
+          path="/row"
+          element={<Row loading={loading} setLoading={setLoading} />}
+        />
+        <Route
+          path="/furniture"
+          element={<Furniture loading={loading} setLoading={setLoading} />}
+        />
+        <Route
+          path="/ajs"
+          element={<Ajs loading={loading} setLoading={setLoading} />}
+        />
+        <Route
+          path="/expenditure"
+          element={<Expenditure loading={loading} setLoading={setLoading} />}
+        />
       </Routes>
-      
-    </>
+    </div>
   );
 }
 
